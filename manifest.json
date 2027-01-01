@@ -1,7 +1,7 @@
 {
   "name": "India GST Calculator",
   "short_name": "GST Calc",
-  "description": "Fast, accurate Indian GST Calculator with CGST, SGST, IGST breakdown.",
+  "description": "Fast, accurate Indian GST Calculator with big buttons and CGST/SGST/IGST breakdown.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

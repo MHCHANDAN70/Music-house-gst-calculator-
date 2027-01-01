@@ -12,7 +12,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top App Bar -->
+    <!-- Compact Top Bar -->
     <header class="app-bar">
       <button class="icon-btn" id="menuBtn" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -22,16 +22,15 @@
         </svg>
       </button>
       <h1 class="app-title">GST Calculator</h1>
-      <button class="rate-pill" id="searchBtn" aria-label="Search GST Rates">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <button class="icon-btn" id="searchBtn" aria-label="Search GST Rates">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="7"></circle>
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
-        <span>Rates</span>
       </button>
     </header>
 
-    <!-- Display Area -->
+    <!-- Display Area (No empty void — fills cleanly & big numbers) -->
     <main class="display-area" id="gstView">
       <div class="expression-display" id="expressionDisplay">0</div>
 
@@ -66,7 +65,7 @@
     <!-- Action Bar -->
     <div class="action-bar">
       <button class="action-btn" id="shareBtn" title="Share calculation" aria-label="Share">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="18" cy="5" r="3"></circle>
           <circle cx="6" cy="12" r="3"></circle>
           <circle cx="18" cy="19" r="3"></circle>
@@ -75,7 +74,7 @@
         </svg>
       </button>
       <button class="action-btn" id="copyBtn" title="Copy calculation" aria-label="Copy">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="9" y="9" width="11" height="11" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
@@ -84,7 +83,7 @@
         <span class="words-icon">w</span>
       </button>
       <button class="action-btn" id="historyBtn" title="Calculation history" aria-label="History">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
           <path d="M3 3v5h5"></path>
           <path d="M12 7v5l3 2"></path>
@@ -92,20 +91,22 @@
       </button>
     </div>
 
-    <!-- Big-Button GST Rows (4 cols for fast thumb tapping) -->
+    <!-- Big GST Slab Buttons (5 cols matching image + tall touch height) -->
     <section class="gst-slab-bar" aria-label="Quick GST buttons">
-      <button class="slab-btn" data-gst="3" data-mode="add">+3.0%</button>
-      <button class="slab-btn" data-gst="5" data-mode="add">+5.0%</button>
-      <button class="slab-btn" data-gst="18" data-mode="add">+18.0%</button>
-      <button class="slab-btn" data-gst="40" data-mode="add">+40.0%</button>
+      <button class="slab-btn" data-gst="3" data-mode="add">+ 3%</button>
+      <button class="slab-btn" data-gst="5" data-mode="add">+ 5%</button>
+      <button class="slab-btn" data-gst="12" data-mode="add">+12%</button>
+      <button class="slab-btn" data-gst="18" data-mode="add">+18%</button>
+      <button class="slab-btn" data-gst="28" data-mode="add">+28%</button>
 
-      <button class="slab-btn" data-gst="3" data-mode="remove">-3.0%</button>
-      <button class="slab-btn" data-gst="5" data-mode="remove">-5.0%</button>
-      <button class="slab-btn" data-gst="18" data-mode="remove">-18.0%</button>
-      <button class="slab-btn" data-gst="40" data-mode="remove">-40.0%</button>
+      <button class="slab-btn" data-gst="3" data-mode="remove">- 3%</button>
+      <button class="slab-btn" data-gst="5" data-mode="remove">- 5%</button>
+      <button class="slab-btn" data-gst="12" data-mode="remove">-12%</button>
+      <button class="slab-btn" data-gst="18" data-mode="remove">-18%</button>
+      <button class="slab-btn" data-gst="28" data-mode="remove">-28%</button>
     </section>
 
-    <!-- Main Keypad (4x4 num/ops + 1 wide amber action column) -->
+    <!-- Extra-Large Keypad (Takes remaining screen height so zero blank gap!) -->
     <section class="keypad-wrap" aria-label="Calculator keypad">
       <div class="numpad">
         <button class="key num-key" data-val="7">7</button>
@@ -132,7 +133,7 @@
       <div class="amber-col">
         <button class="amber-key" data-action="equals">=</button>
         <button class="amber-key" data-action="backspace" aria-label="Backspace">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
             <path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/>
           </svg>
         </button>
@@ -140,30 +141,6 @@
         <button class="amber-key" data-action="percent">%</button>
       </div>
     </section>
-
-    <!-- Bottom Navigation Bar -->
-    <nav class="bottom-nav" aria-label="Primary navigation">
-      <button class="nav-item active" data-tab="gst">
-        <span class="nav-icon">⊞</span>
-        <span>GST</span>
-      </button>
-      <button class="nav-item" data-tab="finance">
-        <span class="nav-icon">₹</span>
-        <span>Finance Tools</span>
-      </button>
-      <button class="nav-item" data-tab="home">
-        <span class="nav-icon">⌂</span>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" data-tab="invoice">
-        <span class="nav-icon">🧾</span>
-        <span>Invoice</span>
-      </button>
-      <button class="nav-item" data-tab="rates">
-        <span class="nav-icon">%</span>
-        <span>HSN/GST Rate</span>
-      </button>
-    </nav>
   </div>
 
   <!-- Slide Menu Overlay -->
@@ -178,8 +155,8 @@
         <div class="drawer-section">
           <h3>Quick Tips</h3>
           <ul>
-            <li><strong>+3% to +40%</strong>: Add GST (Exclusive).</li>
-            <li><strong>-3% to -40%</strong>: Remove GST (Inclusive).</li>
+            <li><strong>+3% to +28%</strong>: Add GST (Exclusive).</li>
+            <li><strong>-3% to -28%</strong>: Remove GST (Inclusive).</li>
             <li>Tap <strong>w</strong> for Amount in Indian words.</li>
           </ul>
         </div>
@@ -228,23 +205,6 @@
         navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       });
     }
-    // Bottom nav quick switching
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        if (tab === "rates") {
-          document.getElementById("searchBtn").click();
-        } else if (tab === "invoice") {
-          document.getElementById("copyBtn").click();
-        } else if (tab === "finance") {
-          document.getElementById("wordsBtn").click();
-        } else if (tab === "home") {
-          document.getElementById("historyBtn").click();
-        }
-      });
-    });
   </script>
 </body>
 </html>
