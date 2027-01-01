@@ -18,27 +18,30 @@
 }
 
 html, body {
+  width: 100%;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
-  background-color: #f0f2f5;
-  color: var(--text-main);
+  height: 100dvh;
+  overflow: hidden;
+  background-color: var(--bg);
 }
 
 body {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
 }
 
 .app-shell {
   width: 100%;
-  max-width: 440px;
-  height: 100vh;
-  max-height: 920px;
+  max-width: 480px;
+  height: 100%;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   display: flex;
   flex-direction: column;
-  box-shadow: var(--shadow);
+  box-shadow: none;
   overflow: hidden;
   position: relative;
 }
@@ -197,9 +200,10 @@ body {
 .keypad {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(6, minmax(56px, 1fr));
-  flex-shrink: 0;
+  grid-template-rows: repeat(6, minmax(46px, 1fr));
+  flex: 0 0 auto;
   background: #fff;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .key {
@@ -431,11 +435,42 @@ body {
   pointer-events: none;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px), (display-mode: standalone) {
   .app-shell {
     max-width: 100%;
-    height: 100vh;
+    width: 100%;
+    height: 100dvh;
     max-height: none;
     box-shadow: none;
+    border-radius: 0;
+  }
+}
+
+@media (max-height: 740px) {
+  .display-area {
+    padding: 8px 14px 6px;
+    min-height: 120px;
+  }
+  .expression-display {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    margin-bottom: 4px;
+  }
+  .gst-breakdown {
+    gap: 3px;
+  }
+  .breakdown-row.small {
+    font-size: 0.9rem;
+  }
+  .breakdown-row.medium {
+    font-size: 1.25rem;
+  }
+  .breakdown-row.total {
+    font-size: 1.45rem;
+  }
+  .action-btn {
+    padding: 8px 0;
+  }
+  .keypad {
+    grid-template-rows: repeat(6, minmax(42px, 1fr));
   }
 }

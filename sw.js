@@ -1,4 +1,4 @@
-const CACHE_NAME = "india-gst-calc-v5";
+const CACHE_NAME = "india-gst-calc-v6";
 const ASSETS = [
   "index.html",
   "style.css",
