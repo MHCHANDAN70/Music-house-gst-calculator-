@@ -1,11 +1,12 @@
-const CACHE_NAME = "india-gst-calc-v4";
+const CACHE_NAME = "india-gst-calc-v5";
 const ASSETS = [
   "index.html",
   "style.css",
   "script.js",
   "manifest.json",
-  "icons/icon-192.png",
-  "icons/icon-512.png"
+  "icon-192.png",
+  "icon-512.png",
+  "icon-512-maskable.png"
 ];
 
 self.addEventListener("install", (event) => {
