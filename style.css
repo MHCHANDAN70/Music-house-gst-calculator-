@@ -1,4 +1,4 @@
-* {
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -8,7 +8,6 @@
 :root {
   --bg: #ffffff;
   --text-main: #1b1b1b;
-  --text-muted: #555555;
   --border: #e0e2e6;
   --gst-blue: #1b72c4;
   --amber: #f9bd54;
@@ -27,17 +26,14 @@ html, body {
 
 .app-shell {
   width: 100%;
-  max-width: 560px;
   height: 100dvh;
-  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto minmax(150px, 34%) auto minmax(88px, 14%) 1fr;
   background: var(--bg);
-  display: flex;
-  flex-direction: column;
   overflow: hidden;
   position: relative;
 }
 
-/* Compact Header */
 .app-bar {
   display: flex;
   align-items: center;
@@ -45,11 +41,10 @@ html, body {
   padding: 8px 12px;
   border-bottom: 1px solid var(--border);
   background: #fff;
-  flex: 0 0 auto;
 }
 
 .app-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   flex: 1;
   margin-left: 10px;
@@ -68,11 +63,8 @@ html, body {
   font-size: 1.7rem;
 }
 
-/* Display Area: takes ~36% height with big readable numbers */
 .display-area {
-  flex: 0 0 35%;
-  min-height: 175px;
-  padding: 10px 18px 12px;
+  padding: 10px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -82,7 +74,7 @@ html, body {
 
 .expression-display {
   text-align: right;
-  font-size: clamp(2.6rem, 11vw, 4rem);
+  font-size: clamp(2.5rem, 10.5vw, 3.8rem);
   font-weight: 500;
   color: #111;
   line-height: 1.05;
@@ -92,57 +84,53 @@ html, body {
 .gst-breakdown {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
 }
 
 .breakdown-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  color: #444;
 }
 
 .breakdown-row.small {
-  font-size: clamp(1rem, 3.8vw, 1.25rem);
-  font-weight: 400;
+  font-size: clamp(0.95rem, 3.6vw, 1.2rem);
+  color: #444;
 }
 
 .breakdown-row.medium {
-  font-size: clamp(1.35rem, 5vw, 1.7rem);
+  font-size: clamp(1.3rem, 4.8vw, 1.65rem);
   font-weight: 600;
-  color: #1b72c4;
+  color: var(--gst-blue);
 }
 
 .breakdown-row.total {
-  font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+  font-size: clamp(1.7rem, 6.4vw, 2.25rem);
   font-weight: 700;
   color: #000;
 }
 
 .words-banner {
   margin-top: 4px;
-  padding: 5px 10px;
+  padding: 4px 10px;
   background: #fff8e6;
   border-left: 4px solid var(--amber);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  color: #222;
 }
 
-/* Action Bar */
 .action-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--border);
   background: #f8f9fb;
-  flex: 0 0 auto;
 }
 
 .action-btn {
-  background: none;
+  width: 100%;
+  height: 48px;
   border: none;
-  padding: 12px 0;
-  min-height: 50px;
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -159,45 +147,48 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 2.2px solid currentColor;
+  width: 26px;
+  height: 26px;
+  border: 2px solid currentColor;
   border-radius: 50%;
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
-/* Big GST Slab Buttons (5 cols, tall rows) */
 .gst-slab-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  flex: 0 0 15%;
-  min-height: 98px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: 100%;
   background: #f4f7fb;
   border-bottom: 1px solid var(--border);
 }
 
 .slab-btn {
+  width: 100%;
+  height: 100%;
   border: none;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: #f4f7fb;
   color: var(--gst-blue);
-  font-size: clamp(1.15rem, 4.3vw, 1.5rem);
+  font-size: clamp(1.1rem, 4vw, 1.45rem);
   font-weight: 700;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .slab-btn:active {
   background: #d3e7fa;
 }
 
-/* Extra-Large Keypad: fills ALL remaining height to bottom safe area */
 .keypad-wrap {
   display: grid;
-  grid-template-columns: 4fr 1.15fr;
-  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 1.15fr);
+  width: 100%;
+  height: 100%;
   min-height: 0;
   background: #fff;
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -205,11 +196,15 @@ html, body {
 
 .numpad {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
 }
 
 .key {
+  width: 100%;
+  height: 100%;
   border: none;
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -227,28 +222,32 @@ html, body {
 
 .num-key {
   color: #111;
-  font-size: clamp(2.1rem, 8.2vw, 3rem);
+  font-size: clamp(2rem, 8vw, 2.9rem);
   font-weight: 500;
 }
 
 .op-key {
   color: var(--gst-blue);
-  font-size: clamp(2.2rem, 8.5vw, 3.1rem);
+  font-size: clamp(2.1rem, 8.2vw, 3rem);
   font-weight: 600;
 }
 
 .amber-col {
   display: grid;
-  grid-template-rows: repeat(4, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
   background: var(--amber);
 }
 
 .amber-key {
+  width: 100%;
+  height: 100%;
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.35);
   background: var(--amber);
   color: #fff;
-  font-size: clamp(1.85rem, 7vw, 2.55rem);
+  font-size: clamp(1.8rem, 6.8vw, 2.5rem);
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -261,12 +260,11 @@ html, body {
 }
 
 .ac-key {
-  font-size: clamp(1.5rem, 5.5vw, 2rem);
+  font-size: clamp(1.45rem, 5.4vw, 1.95rem);
 }
 
-/* Overlays & Modals */
 .overlay {
-  position: absolute;
+  position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
   z-index: 60;
@@ -280,7 +278,7 @@ html, body {
 }
 
 .drawer {
-  position: absolute;
+  position: fixed;
   left: 0;
   top: 0;
   bottom: 0;
@@ -381,7 +379,7 @@ html, body {
 }
 
 .toast {
-  position: absolute;
+  position: fixed;
   bottom: 28px;
   left: 50%;
   transform: translateX(-50%);

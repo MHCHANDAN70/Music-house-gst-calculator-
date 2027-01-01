@@ -8,11 +8,10 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="./style.css?v=9.1" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Compact Top Bar -->
     <header class="app-bar">
       <button class="icon-btn" id="menuBtn" aria-label="Menu">
         <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -30,7 +29,6 @@
       </button>
     </header>
 
-    <!-- Display Area (No empty void — fills cleanly & big numbers) -->
     <main class="display-area" id="gstView">
       <div class="expression-display" id="expressionDisplay">0</div>
 
@@ -62,10 +60,9 @@
       </div>
     </main>
 
-    <!-- Action Bar -->
     <div class="action-bar">
       <button class="action-btn" id="shareBtn" title="Share calculation" aria-label="Share">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="18" cy="5" r="3"></circle>
           <circle cx="6" cy="12" r="3"></circle>
           <circle cx="18" cy="19" r="3"></circle>
@@ -74,7 +71,7 @@
         </svg>
       </button>
       <button class="action-btn" id="copyBtn" title="Copy calculation" aria-label="Copy">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="9" y="9" width="11" height="11" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
         </svg>
@@ -83,7 +80,7 @@
         <span class="words-icon">w</span>
       </button>
       <button class="action-btn" id="historyBtn" title="Calculation history" aria-label="History">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
           <path d="M3 3v5h5"></path>
           <path d="M12 7v5l3 2"></path>
@@ -91,22 +88,20 @@
       </button>
     </div>
 
-    <!-- Big GST Slab Buttons (5 cols matching image + tall touch height) -->
     <section class="gst-slab-bar" aria-label="Quick GST buttons">
-      <button class="slab-btn" data-gst="3" data-mode="add">+ 3%</button>
-      <button class="slab-btn" data-gst="5" data-mode="add">+ 5%</button>
+      <button class="slab-btn" data-gst="3" data-mode="add">+3%</button>
+      <button class="slab-btn" data-gst="5" data-mode="add">+5%</button>
       <button class="slab-btn" data-gst="12" data-mode="add">+12%</button>
       <button class="slab-btn" data-gst="18" data-mode="add">+18%</button>
       <button class="slab-btn" data-gst="28" data-mode="add">+28%</button>
 
-      <button class="slab-btn" data-gst="3" data-mode="remove">- 3%</button>
-      <button class="slab-btn" data-gst="5" data-mode="remove">- 5%</button>
+      <button class="slab-btn" data-gst="3" data-mode="remove">-3%</button>
+      <button class="slab-btn" data-gst="5" data-mode="remove">-5%</button>
       <button class="slab-btn" data-gst="12" data-mode="remove">-12%</button>
       <button class="slab-btn" data-gst="18" data-mode="remove">-18%</button>
       <button class="slab-btn" data-gst="28" data-mode="remove">-28%</button>
     </section>
 
-    <!-- Extra-Large Keypad (Takes remaining screen height so zero blank gap!) -->
     <section class="keypad-wrap" aria-label="Calculator keypad">
       <div class="numpad">
         <button class="key num-key" data-val="7">7</button>
@@ -143,7 +138,6 @@
     </section>
   </div>
 
-  <!-- Slide Menu Overlay -->
   <div class="overlay" id="menuOverlay" hidden>
     <div class="drawer">
       <div class="drawer-header">
@@ -165,7 +159,6 @@
     </div>
   </div>
 
-  <!-- History Modal -->
   <div class="overlay" id="historyOverlay" hidden>
     <div class="modal">
       <div class="modal-header">
@@ -181,7 +174,6 @@
     </div>
   </div>
 
-  <!-- Search GST Rates Modal -->
   <div class="overlay" id="searchOverlay" hidden>
     <div class="modal">
       <div class="modal-header">
@@ -195,10 +187,9 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div class="toast" id="toast" hidden></div>
 
-  <script src="script.js"></script>
+  <script src="./script.js?v=9.1"></script>
   <script>
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
