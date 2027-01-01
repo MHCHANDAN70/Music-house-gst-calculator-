@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>GST Calculator</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="app-bar">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <h1 class="app-title">GST Calculator</h1>
+      <button class="icon-btn" id="searchBtn" aria-label="Search GST Rates">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Display Area -->
+    <main class="display-area">
+      <div class="expression-display" id="expressionDisplay">0</div>
+
+      <div class="gst-breakdown" id="gstBreakdown">
+        <div class="breakdown-row small">
+          <span class="label" id="cgstLabel">CGST [0.0%]</span>
+          <span class="value" id="cgstValue">0.00</span>
+        </div>
+        <div class="breakdown-row small">
+          <span class="label" id="sgstLabel">SGST [0.0%]</span>
+          <span class="value" id="sgstValue">0.00</span>
+        </div>
+        <div class="breakdown-row small">
+          <span class="label" id="igstLabel">IGST [0.0%]</span>
+          <span class="value" id="igstValue">0.00</span>
+        </div>
+        <div class="breakdown-row medium">
+          <span class="label" id="taxLabel">Tax [0.0%]</span>
+          <span class="value" id="taxValue">+0.00</span>
+        </div>
+        <div class="breakdown-row total">
+          <span class="label">Total</span>
+          <span class="value" id="totalValue">0.00</span>
+        </div>
+      </div>
+
+      <div class="words-banner" id="wordsBanner" hidden>
+        <span id="wordsText">Zero Rupees Only</span>
+      </div>
+    </main>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <button class="action-btn" id="shareBtn" title="Share calculation" aria-label="Share">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+      <button class="action-btn" id="copyBtn" title="Copy calculation" aria-label="Copy">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="11" height="11" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+      <button class="action-btn" id="wordsBtn" title="Show amount in words" aria-label="Amount in words">
+        <span class="words-icon">w</span>
+      </button>
+      <button class="action-btn" id="historyBtn" title="Calculation history" aria-label="History">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Keypad -->
+    <section class="keypad" aria-label="Calculator keypad">
+      <!-- GST Add Row -->
+      <button class="key gst-key" data-gst="3" data-mode="add">+ 3%</button>
+      <button class="key gst-key" data-gst="5" data-mode="add">+ 5%</button>
+      <button class="key gst-key" data-gst="12" data-mode="add">+12%</button>
+      <button class="key gst-key" data-gst="18" data-mode="add">+18%</button>
+      <button class="key gst-key" data-gst="28" data-mode="add">+28%</button>
+
+      <!-- GST Remove Row -->
+      <button class="key gst-key" data-gst="3" data-mode="remove">- 3%</button>
+      <button class="key gst-key" data-gst="5" data-mode="remove">- 5%</button>
+      <button class="key gst-key" data-gst="12" data-mode="remove">-12%</button>
+      <button class="key gst-key" data-gst="18" data-mode="remove">-18%</button>
+      <button class="key gst-key" data-gst="28" data-mode="remove">-28%</button>
+
+      <!-- Numbers & Ops -->
+      <button class="key num-key" data-val="7">7</button>
+      <button class="key num-key" data-val="8">8</button>
+      <button class="key num-key" data-val="9">9</button>
+      <button class="key op-key" data-val="/">÷</button>
+      <button class="key amber-key" data-action="equals">=</button>
+
+      <button class="key num-key" data-val="4">4</button>
+      <button class="key num-key" data-val="5">5</button>
+      <button class="key num-key" data-val="6">6</button>
+      <button class="key op-key" data-val="*">×</button>
+      <button class="key amber-key" data-action="backspace" aria-label="Backspace">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.11c.36.53.9.89 1.59.89h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59z"/>
+        </svg>
+      </button>
+
+      <button class="key num-key" data-val="1">1</button>
+      <button class="key num-key" data-val="2">2</button>
+      <button class="key num-key" data-val="3">3</button>
+      <button class="key op-key" data-val="-">−</button>
+      <button class="key amber-key ac-key" data-action="clear">AC</button>
+
+      <button class="key num-key" data-val="0">0</button>
+      <button class="key num-key" data-val="00">00</button>
+      <button class="key num-key" data-val=".">.</button>
+      <button class="key op-key" data-val="+">+</button>
+      <button class="key amber-key" data-action="percent">%</button>
+    </section>
+  </div>
+
+  <!-- Slide Menu Overlay -->
+  <div class="overlay" id="menuOverlay" hidden>
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>GST Calculator</h2>
+        <button class="icon-btn" id="closeMenuBtn" aria-label="Close menu">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <p class="drawer-note">Indian GST Calculator with CGST, SGST, IGST breakdown, Inclusive/Exclusive GST, History, Share &amp; Amount in Words.</p>
+        <div class="drawer-section">
+          <h3>Quick Tips</h3>
+          <ul>
+            <li>Use <strong>+3% to +28%</strong> to add GST (Exclusive).</li>
+            <li>Use <strong>-3% to -28%</strong> to remove GST (Inclusive).</li>
+            <li>Tap <strong>w</strong> icon to view Total in Indian words.</li>
+            <li>Tap <strong>Search (🔍)</strong> for common GST rates.</li>
+          </ul>
+        </div>
+        <button class="drawer-btn" id="clearHistoryFromMenu">Clear Calculation History</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Modal -->
+  <div class="overlay" id="historyOverlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>History</h2>
+        <div class="modal-actions">
+          <button class="text-btn" id="clearHistoryBtn">Clear</button>
+          <button class="icon-btn" id="closeHistoryBtn" aria-label="Close history">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" id="historyList">
+        <p class="empty-msg">No history yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search GST Rates Modal -->
+  <div class="overlay" id="searchOverlay" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h2>India GST Rate Finder</h2>
+        <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="rateSearchInput" class="search-input" placeholder="Search item (e.g. gold, food, mobile, ac)..." />
+        <div id="rateResults" class="rate-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
