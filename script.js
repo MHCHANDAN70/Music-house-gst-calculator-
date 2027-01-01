@@ -379,7 +379,7 @@
     btn.addEventListener("click", () => appendValue(btn.dataset.val));
   });
 
-  document.querySelectorAll(".gst-key").forEach(btn => {
+  document.querySelectorAll(".slab-btn").forEach(btn => {
     btn.addEventListener("click", () => applyGST(btn.dataset.gst, btn.dataset.mode));
   });
 
