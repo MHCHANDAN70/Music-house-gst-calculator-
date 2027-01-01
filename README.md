@@ -19,3 +19,7 @@ A clean, accurate, mobile-first **Indian GST Calculator** web app inspired by th
 4. Go to **Settings → Pages**.
 5. Under **Branch**, select `main` and `/ (root)`, then click **Save**.
 6. Your live GST Calculator will be ready at `https://<your-username>.github.io/gst-calculator/`.
+
+## Install as App (Chrome / Android / Desktop)
+This project includes `manifest.json`, app icons (`icons/icon-192.png`, `icons/icon-512.png`), and a service worker (`sw.js`).
+After hosting on GitHub Pages (HTTPS), open the link in Chrome and tap **Add to Home screen / Install App** to use it offline like a native app.
